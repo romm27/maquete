@@ -1,0 +1,133 @@
+/* ============================================================
+   Maquete do Strasser — scripts do site
+   - Galeria única (acervo do projeto + Facebook) via galeria.json
+   - Lightbox com teclado (← → ESC) e swipe
+   - Nav com fundo ao rolar + revelação no scroll
+   ============================================================ */
+
+(() => {
+  "use strict";
+
+  const PREFIXO = "img/galeria/";
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbLegenda = document.getElementById("lb-legenda");
+  const lbContador = document.getElementById("lb-contador");
+
+  let fotos = [];
+  let atual = 0;
+
+  /* ---------- Galeria ---------- */
+  function carregarGaleria() {
+    const grade = document.getElementById("grade-galeria");
+    try {
+      fotos = window.DADOS_GALERIA || [];
+      if (!fotos.length) throw new Error("dados da galeria ausentes (js/dados-galeria.js)");
+      const frag = document.createDocumentFragment();
+
+      fotos.forEach((foto, i) => {
+        const botao = document.createElement("button");
+        botao.className = "foto revelar";
+        botao.type = "button";
+        botao.setAttribute("aria-label", foto.caption);
+        botao.title = foto.caption;
+
+        const img = document.createElement("img");
+        img.src = `${PREFIXO}thumb-${foto.id}.jpg`;
+        img.alt = foto.caption;
+        img.loading = "lazy";
+
+        botao.appendChild(img);
+        botao.addEventListener("click", () => abrirLightbox(i));
+        frag.appendChild(botao);
+      });
+
+      grade.appendChild(frag);
+      observarRevelacao(grade.querySelectorAll(".revelar"));
+    } catch (erro) {
+      console.error("Não foi possível carregar a galeria:", erro);
+      grade.innerHTML =
+        '<p class="aviso">Não foi possível carregar as fotos agora.</p>';
+    }
+  }
+  /* ---------- Lightbox ---------- */
+  function abrirLightbox(i) {
+    atual = (i + fotos.length) % fotos.length;
+    const foto = fotos[atual];
+    lbImg.src = `${PREFIXO}${foto.id}.jpg`;
+    lbImg.alt = foto.caption;
+    lbLegenda.textContent = foto.caption;
+    lbContador.textContent = `${atual + 1} / ${fotos.length}`;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function fecharLightbox() {
+    lb.hidden = true;
+    lbImg.src = "";
+    document.body.style.overflow = "";
+  }
+
+  function navegar(passo) {
+    if (!lb.hidden && fotos.length) abrirLightbox(atual + passo);
+  }
+
+  document.getElementById("lb-fechar").addEventListener("click", fecharLightbox);
+  document.getElementById("lb-ant").addEventListener("click", () => navegar(-1));
+  document.getElementById("lb-prox").addEventListener("click", () => navegar(1));
+
+  lb.addEventListener("click", (e) => {
+    if (e.target === lb) fecharLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") fecharLightbox();
+    if (e.key === "ArrowLeft") navegar(-1);
+    if (e.key === "ArrowRight") navegar(1);
+  });
+
+  /* Deslizar para navegar no celular */
+  let toqueX = null;
+  lb.addEventListener(
+    "touchstart",
+    (e) => { toqueX = e.changedTouches[0].clientX; },
+    { passive: true }
+  );
+  lb.addEventListener(
+    "touchend",
+    (e) => {
+      if (toqueX === null) return;
+      const dx = e.changedTouches[0].clientX - toqueX;
+      if (Math.abs(dx) > 48) navegar(dx < 0 ? 1 : -1);
+      toqueX = null;
+    },
+    { passive: true }
+  );
+
+  /* ---------- Nav com fundo ao rolar ---------- */
+  const nav = document.getElementById("nav");
+  const aoRolar = () => nav.classList.toggle("nav--fixa", window.scrollY > 40);
+  window.addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  /* ---------- Revelação no scroll ---------- */
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const entrada of entradas) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visivel");
+          observador.unobserve(entrada.target);
+        }
+      }
+    },
+    { threshold: 0.12 }
+  );
+
+  function observarRevelacao(alvos) {
+    alvos.forEach((alvo) => observador.observe(alvo));
+  }
+
+  observarRevelacao(document.querySelectorAll(".revelar"));
+  carregarGaleria();
+})();

@@ -1,0 +1,21 @@
+# Ambiente Python e resíduos
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+.DS_Store
+
+# Materiais pessoais (ficam no disco, nunca no git)
+/facebook/
+/extraido/
+/WhatsApp*
+
+# Ferramentas de build locais (ficam no disco, não fazem parte do site)
+/atualiza_album.py
+/baixa_facebook.py
+/detecta_duplicadas.py
+/gera_dados_galeria.py
+/junta_galerias.py
+/processa_fotos.py
+/servir.sh
+/fotos.json
