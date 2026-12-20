@@ -139,6 +139,10 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 1rem; }
   100% { opacity: 0; transform: scale(1.12) translateX(-1.5%); }
 }
 
+/* O ciclo fica pausado enquanto o hero está fora da tela:
+   nenhuma recomposição nas máquinas mais lentas. */
+.hero--pausa .hero__slide { animation-play-state: paused; }
+
 .hero__veil {
   position: absolute;
   inset: 0;

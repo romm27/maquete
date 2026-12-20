@@ -3,6 +3,7 @@
    - Galeria única (acervo do projeto + Facebook) via galeria.json
    - Lightbox com teclado (← → ESC) e swipe
    - Nav com fundo ao rolar + revelação no scroll
+   - Hero leve: fotos 2/3 diferidas e ciclo pausado fora da tela
    ============================================================ */
 
 (() => {
@@ -130,4 +131,33 @@
 
   observarRevelacao(document.querySelectorAll(".revelar"));
   carregarGaleria();
+  otimizarHero();
+
+  /* ---------- Hero: ciclo leve ---------- */
+  function otimizarHero() {
+    // As fotos 2 e 3 do slideshow só baixam quando a página já carregou:
+    // elas ficam invisíveis nos primeiros 9s/18s do ciclo de qualquer forma.
+    const fundos = document.querySelectorAll(".hero__slide[data-fundo]");
+    const aplicarFundos = () =>
+      fundos.forEach((el) => {
+        el.style.backgroundImage = `url("${el.dataset.fundo}")`;
+      });
+    if (fundos.length) {
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(aplicarFundos, { timeout: 2500 });
+      } else {
+        setTimeout(aplicarFundos, 1200);
+      }
+    }
+
+    // Pausa a animação enquanto o hero não está visível e retoma ao voltar.
+    const hero = document.getElementById("topo");
+    if (!hero || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(
+      (entradas) => {
+        hero.classList.toggle("hero--pausa", !entradas[0].isIntersecting);
+      },
+      { threshold: 0 }
+    ).observe(hero);
+  }
 })();
