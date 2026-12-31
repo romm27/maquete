@@ -9,6 +9,7 @@ __pycache__/
 /facebook/
 /extraido/
 /WhatsApp*
+/imported/
 
 # Ferramentas de build locais (ficam no disco, não fazem parte do site)
 /atualiza_album.py

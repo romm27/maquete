@@ -12,10 +12,12 @@
   const PREFIXO = "img/galeria/";
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
+  const lbVideo = document.getElementById("lb-video");
   const lbLegenda = document.getElementById("lb-legenda");
   const lbContador = document.getElementById("lb-contador");
 
   let fotos = [];
+  let listaAtiva = [];
   let atual = 0;
 
   /* ---------- Galeria ---------- */
@@ -28,7 +30,7 @@
 
       fotos.forEach((foto, i) => {
         const botao = document.createElement("button");
-        botao.className = "foto revelar";
+        botao.className = foto.youtube ? "foto foto--video revelar" : "foto revelar";
         botao.type = "button";
         botao.setAttribute("aria-label", foto.caption);
         botao.title = foto.caption;
@@ -39,6 +41,12 @@
         img.loading = "lazy";
 
         botao.appendChild(img);
+        if (foto.youtube) {
+          const play = document.createElement("span");
+          play.className = "foto__play";
+          play.setAttribute("aria-hidden", "true");
+          botao.appendChild(play);
+        }
         botao.addEventListener("click", () => abrirLightbox(i));
         frag.appendChild(botao);
       });
@@ -52,13 +60,27 @@
     }
   }
   /* ---------- Lightbox ---------- */
-  function abrirLightbox(i) {
-    atual = (i + fotos.length) % fotos.length;
-    const foto = fotos[atual];
-    lbImg.src = `${PREFIXO}${foto.id}.jpg`;
-    lbImg.alt = foto.caption;
+  function abrirLightbox(i, lista) {
+    listaAtiva = lista && lista.length ? lista : fotos;
+    atual = (i + listaAtiva.length) % listaAtiva.length;
+    const foto = listaAtiva[atual];
+    if (foto.youtube) {
+      lbImg.hidden = true;
+      lbImg.src = "";
+      lbImg.alt = "";
+      lbVideo.hidden = false;
+      lbVideo.src = `https://www.youtube.com/embed/${foto.youtube}?rel=0`;
+      lbVideo.title = foto.caption;
+    } else {
+      lbVideo.hidden = true;
+      lbVideo.src = "";
+      lbVideo.title = "Vídeo";
+      lbImg.hidden = false;
+      lbImg.src = `${PREFIXO}${foto.id}.jpg`;
+      lbImg.alt = foto.caption;
+    }
     lbLegenda.textContent = foto.caption;
-    lbContador.textContent = `${atual + 1} / ${fotos.length}`;
+    lbContador.textContent = `${atual + 1} / ${listaAtiva.length}`;
     lb.hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -66,11 +88,12 @@
   function fecharLightbox() {
     lb.hidden = true;
     lbImg.src = "";
+    lbVideo.src = "";
     document.body.style.overflow = "";
   }
 
   function navegar(passo) {
-    if (!lb.hidden && fotos.length) abrirLightbox(atual + passo);
+    if (!lb.hidden && listaAtiva.length) abrirLightbox(atual + passo, listaAtiva);
   }
 
   document.getElementById("lb-fechar").addEventListener("click", fecharLightbox);
@@ -105,6 +128,25 @@
     },
     { passive: true }
   );
+
+  /* ---------- Fotos das seções "A Construção" e "Sistemas" no lightbox ---------- */
+  const imgsObra = document.querySelectorAll("img[data-obra], img[data-sist]");
+  const fotosObra = Array.from(imgsObra).map((img) => ({
+    id: img.getAttribute("src").split("/").pop().replace(/\.jpe?g$/i, ""),
+    caption: img.alt || "",
+  }));
+  imgsObra.forEach((img, i) => {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `Ampliar: ${img.alt}`);
+    img.addEventListener("click", () => abrirLightbox(i, fotosObra));
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrirLightbox(i, fotosObra);
+      }
+    });
+  });
 
   /* ---------- Nav com fundo ao rolar ---------- */
   const nav = document.getElementById("nav");

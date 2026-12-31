@@ -100,6 +100,174 @@
     "caption": "A maquete em andamento: caixas, cola e ferramentas mostram que o projeto ainda está em pleno desenvolvimento."
   },
   {
+    "id": "obra-01",
+    "caption": "A primeira maquete, dos anos 90: rotonda e trens de carga, parada com a mudança para o apartamento."
+  },
+  {
+    "id": "obra-02",
+    "caption": "Prateleiras com caixas, kits e peças de ferreomodelismo acumulados década após década."
+  },
+  {
+    "id": "obra-03",
+    "caption": "O salão bruto no início de 2021: piso de concreto e paredes sem acabamento, antes da obra."
+  },
+  {
+    "id": "obra-04",
+    "caption": "Pintura das paredes do ateliê durante a adequação do salão, em 2021."
+  },
+  {
+    "id": "obra-05",
+    "caption": "Pintura em andamento no salão do ateliê, durante a adequação do espaço, em 2021."
+  },
+  {
+    "id": "obra-06",
+    "caption": "O salão concluído visto do mezanino: azul, iluminado e vazio, antes da montagem da maquete."
+  },
+  {
+    "id": "obra-07",
+    "caption": "A escala do salão concluído: quase 80 m² livres antes de qualquer mesa ou linha."
+  },
+  {
+    "id": "obra-08",
+    "caption": "O mezanino e a escada do salão — o ponto de onde a operação seria acompanhada."
+  },
+  {
+    "id": "obra-09",
+    "caption": "Estudo em 3D (Unity) da disposição dos tablados: a linha contorna o salão em U."
+  },
+  {
+    "id": "obra-10",
+    "caption": "Estudo em 3D (Unity): a visão do mezanino, com as seções em nível e a circulação entre elas."
+  },
+  {
+    "id": "obra-11",
+    "caption": "A montagem da base em madeira começa: cada peça encaixada com precisão."
+  },
+  {
+    "id": "obra-12",
+    "caption": "O corte preciso das vigas — o trabalho manual por trás de cada tablado."
+  },
+  {
+    "id": "obra-13",
+    "caption": "Os tablados ganham forma no salão, um a um, acompanhando o traçado da linha."
+  },
+  {
+    "id": "obra-14",
+    "caption": "Os esqueletos das mesas no lugar: a ferrovia vai nascer sobre esta estrutura."
+  },
+  {
+    "id": "obra-15",
+    "caption": "Os tablados em estrutura de madeira, vistos do mezanino durante a montagem da maquete."
+  },
+  {
+    "id": "obra-16",
+    "caption": "Estrutura em madeira com pés de metalon: a espinha sobre a qual a maquete será construída."
+  },
+  {
+    "id": "obra-17",
+    "caption": "Os tablados fecham-se com chapas de madeira no salão: o contorno da ferrovia toma forma."
+  },
+  {
+    "id": "obra-18",
+    "caption": "Do mezanino, os tablados contornam o salão em U — o traçado da linha ganha volume."
+  },
+  {
+    "id": "obra-19",
+    "caption": "Entre o banco de trabalho e os tablados ao fundo, a construção do salão segue o seu ritmo."
+  },
+  {
+    "id": "sist-01",
+    "caption": "Painel de controle com o diagrama de vias iluminado: os LEDs indicam o sentido de cada seção."
+  },
+  {
+    "id": "sist-02",
+    "caption": "O painel de controle visto de perto: botão de parada e trilhas luminosas do diagrama."
+  },
+  {
+    "id": "sist-03",
+    "caption": "Painel de controle com o diagrama luminoso das vias e botão vermelho de parada."
+  },
+  {
+    "id": "sist-04",
+    "caption": "Outro ângulo do painel de controle com as trilhas do diagrama acesas."
+  },
+  {
+    "id": "sist-05",
+    "caption": "Painel de controle com display digital e o diagrama de vias em operação."
+  },
+  {
+    "id": "sist-06",
+    "caption": "Detalhe do botão de parada e das trilhas iluminadas do painel de controle."
+  },
+  {
+    "id": "sist-07",
+    "caption": "A estação de operação: múltiplos computadores controlam a ferrovia por software."
+  },
+  {
+    "id": "sist-08",
+    "caption": "O chicote de cabos com conectores que liga trilhos, sensores e painéis."
+  },
+  {
+    "id": "sist-09",
+    "caption": "Bancada de eletrônica com fontes, placas e controles remotos organizados."
+  },
+  {
+    "id": "sist-10",
+    "caption": "A fiação sob a maquete conectando trilhos e painéis ao controlador central."
+  },
+  {
+    "id": "sist-11",
+    "caption": "Painel de comandos de circuitos com display, botões coloridos e chaves."
+  },
+  {
+    "id": "sist-12",
+    "caption": "Outro ângulo do painel de circuitos com o botão vermelho de parada."
+  },
+  {
+    "id": "sist-13",
+    "caption": "Placas controladoras com a fiação montada em suporte na bancada."
+  },
+  {
+    "id": "sist-14",
+    "caption": "Detalhe da fiação central com conectores e cabos de sinalização."
+  },
+  {
+    "id": "sist-15",
+    "caption": "A bancada de eletrônica: instrumentos, fontes e placas dos sistemas da maquete."
+  },
+  {
+    "id": "sist-16",
+    "caption": "O controle remoto usado na operação manual da ferrovia."
+  },
+  {
+    "id": "sist-17",
+    "caption": "O throttle NCE Power Cab exibe o trem, a direção e a corrente em tempo real."
+  },
+  {
+    "id": "sist-18",
+    "caption": "Os sistemas NCE prontos para uso: o Power Pro com seus boosters e os dois throttles Power Cab."
+  },
+  {
+    "id": "video-01",
+    "caption": "Operação na prática: a mão sobre os trilhos e o painel de controle em ação, com o diagrama de vias aceso.",
+    "youtube": "IXavOzJJjZw"
+  },
+  {
+    "id": "video-02",
+    "caption": "O painel de controle em detalhe: botões, display e as trilhas luminosas respondendo a cada comando.",
+    "youtube": "Uc4MsAaKBII"
+  },
+  {
+    "id": "video-03",
+    "caption": "O painel de sinalização com as luzes de sentido acesas, seção por seção, enquanto a linha é percorrida.",
+    "youtube": "TcRbc1yBLrI"
+  },
+  {
+    "id": "video-04",
+    "caption": "Passeio pela maquete em operação: os trens circulam pelo salão enquanto o sistema eletrônico acompanha cada trem.",
+    "youtube": "3N_OcvmojHU"
+  },
+  {
     "id": "fb-001",
     "caption": "Pórtico amarelo do terminal portuário sobre o navio cargueiro atracadado, com silos ao fundo. · 2 de dezembro.",
     "data": "2 de dezembro"
