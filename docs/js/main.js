@@ -155,6 +155,8 @@
   aoRolar();
 
   /* ---------- Revelação no scroll ---------- */
+  /* threshold 0: etapas muito altas (dezenas de fotos em coluna única no
+     celular) nunca alcançam 12% de interseção; qualquer entrada revela. */
   const observador = new IntersectionObserver(
     (entradas) => {
       for (const entrada of entradas) {
@@ -164,7 +166,7 @@
         }
       }
     },
-    { threshold: 0.12 }
+    { threshold: 0 }
   );
 
   function observarRevelacao(alvos) {
