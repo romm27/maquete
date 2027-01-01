@@ -49,6 +49,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 1rem; }
 }
 
 .secao__lead { color: var(--texto-suave); max-width: 62ch; }
+.secao__credito { margin-top: 0.35rem; color: var(--texto-suave); font-size: 0.92rem; }
 
 /* ---------- Navegação ---------- */
 .nav {
