@@ -130,4 +130,10 @@ window.DADOS_GALERIA = [
   { id: "cena-09", caption: "Trilho de latão entrando na boca do túnel: a rocha e o musgo guardam a passagem." },
   { id: "cena-10", caption: "De dentro do túnel, a luz do fundo convida o trem a seguir." },
   { id: "cena-11", caption: "Luzes acesas no túnel: o trem surge da rocha com os faróis cortando a escuridão." },
+  { id: "obra-20", caption: "Rocha esculpida e musgo vivo ao lado do terreno ainda cru: a montanha nasce em etapas." },
+  { id: "obra-21", caption: "O morro pronto com seu musgo e flores; falta pouco para o terreno em primeiro plano receber vida." },
+  { id: "obra-22", caption: "Pincéis, tinta e trilho novo: os bastidores da maquete, onde cada pedra ainda tem dono." },
+  { id: "ponte-57", caption: "O trem da Rumo atravessa o viaduto metálico: a carga segue o traçado sobre a ponte de treliça." },
+  { id: "ponte-58", caption: "A ferrovia em duas alturas: o trem no viaduto ao fundo e a nova ponte aguardando o trilho em primeiro plano." },
+  { id: "ponte-59", caption: "A locomotiva vermelha cruzando a ponte na rocha: engenharia em miniatura, passo a passo." },
 ];
