@@ -464,6 +464,12 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 1rem; }
   border: 0;
 }
 
+/* Vídeos incorporados dentro de etapas de foto mantêm o mesmo
+   tamanho dos cartões de foto ao lado (4:3). */
+.etapa__fotos:not(.etapa__fotos--videos) .etapa__foto .video {
+  aspect-ratio: 4 / 3;
+}
+
 
 
 /* ---------- Galeria ---------- */
